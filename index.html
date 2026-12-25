@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Print Studio — Offline PDF Imposition</title>
+<link rel="stylesheet" href="./style.css"></head><body>
+<header><div class="logo" aria-hidden="true">▤</div><div><strong>Print Studio</strong><small>PDF layout &amp; booklet maker</small></div></header>
+<main class="wrap"><div class="head"><div><h1>Prepare your PDF for printing</h1><p>Arrange pages, save paper and get the correct cut order.</p></div><span class="local">Offline · files stay on your device</span></div>
+<div class="workspace"><div>
+<section class="panel"><h2>1. Source PDF</h2><div class="drop"><label class="field" style="margin:0">Choose file<input id="file" type="file" accept="application/pdf,.pdf"></label><div id="fileinfo" class="sub" style="margin:7px 0 0">No PDF selected.</div></div><label class="field" style="margin-top:13px">Page selection<input id="range" placeholder="All pages, or e.g. 1-12,15,20-18"></label><p class="sub">Ranges can be reversed. Repeated pages are rejected.</p></section>
+<section class="panel"><h2>2. Printing technique</h2><div class="mode">
+<label><input type="radio" name="mode" value="booklet" checked><div><strong>Folded booklet</strong><small>Duplex, cut, stack, centre-staple and fold.</small></div></label>
+<label><input type="radio" name="mode" value="stack"><div><strong>Cut &amp; stack</strong><small>Single-page pieces, in reading order after cutting.</small></div></label>
+<label><input type="radio" name="mode" value="nup"><div><strong>Multiple pages per sheet (N-up)</strong><small>Normal sequential layout, no special page order.</small></div></label></div>
+<div class="two"><label class="field">Paper size<select id="paper"><option>A4</option><option>A3</option><option>A5</option><option>Letter</option><option>Legal</option><option>Custom</option></select></label><label class="field">Orientation<select id="orientation"><option value="auto">Auto</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label></div>
+<div id="customPaper" class="two" hidden><label class="field">Width (mm)<input type="number" id="paperW" value="210" min="50" max="1200"></label><label class="field">Height (mm)<input type="number" id="paperH" value="297" min="50" max="1200"></label></div>
+<label class="field">Pages per side<select id="layout"><option value="4,4" selected>16 — 4 × 4 (mini booklet)</option><option value="4,2">8 — 4 × 2</option><option value="2,2">4 — 2 × 2</option><option value="2,1">2 — 2 × 1</option><option value="1,1">1 — full page</option><option value="3,2">6 — 3 × 2</option><option value="3,3">9 — 3 × 3</option><option value="custom">Custom grid</option></select></label>
+<div id="customGrid" class="two" hidden><label class="field">Columns<input type="number" id="cols" min="1" max="8" value="4"></label><label class="field">Rows<input type="number" id="rows" min="1" max="8" value="4"></label></div>
+<label class="check"><input type="checkbox" id="duplex" checked> Print both sides</label>
+<label class="field" id="flipfield">Duplex flip<select id="flip"><option value="long">Long edge</option><option value="short">Short edge</option></select></label>
+<label class="field">Inset inside each page cell (mm)<input id="margin" type="number" value="0" min="0" step="0.5"></label>
+<label class="check"><input id="autoRotate" type="checkbox"> Rotate page content if it fits better</label><label class="check"><input id="guides" type="checkbox" checked> Include dashed cut guides</label>
+<button id="download" class="primary" disabled>Download print-ready PDF</button><p id="status" class="status" role="status"></p>
+</section></div>
+<div><section class="panel"><h2>3. Layout preview</h2><div id="empty" class="empty">Select a PDF to preview page order and unused paper.</div><div id="result" hidden>
+<div class="stats"><div class="stat"><strong id="pageCount">–</strong><small>Source pages</small></div><div class="stat"><strong id="sheetCount">–</strong><small>Physical sheets</small></div><div class="stat"><strong id="freeCount">–</strong><small id="freeLabel">Last sheet reusable</small></div></div>
+<div class="previewbar"><button id="prev" class="ghost">‹</button><span id="sheetIndex"></span><button id="next" class="ghost">›</button></div>
+<div id="sheets" class="sheets"></div><div class="legend"><span><i style="background:white"></i>Printed</span><span><i class="pad"></i>Blank padding</span><span><i class="free"></i>Unused paper</span></div>
+<p class="sub" style="margin-top:12px">Preview shows page numbers and placement, not PDF artwork. Dashed guides in output follow cut-piece boundaries.</p>
+<div class="printinfo" id="printinfo"></div></div></section>
+<section class="panel"><h2>4. Print, cut and assemble</h2><ol id="instructions" class="instructions"><li>Choose a PDF and layout to get custom assembly instructions.</li></ol><p class="sub" style="margin-top:15px">Do not rotate or flip cut pieces while stacking. Always run a one-sheet duplex test for printer alignment.</p></section>
+</div></div><div class="footer">PDF content is embedded into a new print file, not uploaded. Interactive annotations and form fields may not appear. Powered by pdf-lib (MIT).</div></main>
+<script src="./libs/pdf-lib.js"></script>
+<script src="./imposition.js"></script>
+<script src="./script.js"></script><!-- Third-party license notices: libs/THIRD_PARTY_NOTICES.txt -->
+</body></html>

@@ -50,4 +50,170 @@
 <script src="./libs/pdf-lib.js"></script>
 <script src="./imposition.js"></script>
 <script src="./script.js"></script><!-- Third-party license notices: libs/THIRD_PARTY_NOTICES.txt -->
+    
+<!-- Analytics Privacy Controls -->
+
+<div style="text-align:center; padding:12px;">
+    <button type="button" id="privacySettings" class="ghost">
+        Privacy Settings
+    </button>
+</div>
+
+<section id="analyticsConsent" hidden
+    class="panel"
+    aria-label="Analytics privacy preferences"
+    style="position:fixed; bottom:16px; left:16px; right:16px;
+    max-width:600px; margin:auto; z-index:9999;
+    max-height:80vh; overflow:auto;">
+
+    <h2>Privacy Preferences</h2>
+
+    <p>We use optional analytics to understand website usage.
+    Your PDF files remain on your device.</p>
+
+    <p><a href="./privacy.html">Privacy Policy</a></p>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="rejectAnalytics" class="ghost">
+            Reject Analytics
+        </button>
+
+        <button type="button" id="acceptAnalytics" class="ghost">
+            Accept Analytics
+        </button>
+    </div>
+</section>
+
+<script>
+(function () {
+    const GA_ID = 'G-L926JRB50B';
+    const CONSENT_KEY = 'printstudio_analytics_consent_v1';
+    const COOKIE_PATH = '/Print-studio/';
+
+    const banner = document.getElementById('analyticsConsent');
+    let analyticsLoaded = false;
+
+    function saveConsent(value) {
+        try {
+            localStorage.setItem(CONSENT_KEY, value);
+        } catch (error) {}
+    }
+
+    function getConsent() {
+        try {
+            return localStorage.getItem(CONSENT_KEY);
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function loadAnalytics() {
+        if (!/^G-[A-Z0-9]+$/.test(GA_ID) ||
+            GA_ID === 'G-XXXXXXXXXX') return;
+
+        window['ga-disable-' + GA_ID] = false;
+
+        if (analyticsLoaded) {
+            window.gtag('consent', 'update', {
+                analytics_storage: 'granted'
+            });
+            return;
+        }
+
+        window.dataLayer = window.dataLayer || [];
+
+        window.gtag = function () {
+            window.dataLayer.push(arguments);
+        };
+
+        window.gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+        });
+
+        window.gtag('consent', 'update', {
+            analytics_storage: 'granted'
+        });
+
+        window.gtag('js', new Date());
+
+        window.gtag('config', GA_ID, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            cookie_prefix: 'printstudio',
+            cookie_path: COOKIE_PATH,
+            cookie_domain: location.hostname,
+            page_location: 'https://jatin77-7.github.io/Print-studio/'
+        });
+
+        const script = document.createElement('script');
+
+        script.async = true;
+        script.src =
+            'https://www.googletagmanager.com/gtag/js?id=' +
+            encodeURIComponent(GA_ID);
+
+        document.head.appendChild(script);
+        analyticsLoaded = true;
+    }
+
+    function disableAnalytics() {
+        window['ga-disable-' + GA_ID] = true;
+
+        if (window.gtag) {
+            window.gtag('consent', 'update', {
+                analytics_storage: 'denied'
+            });
+        }
+
+        document.cookie.split(';').forEach(function (cookie) {
+            const name = cookie.split('=')[0].trim();
+
+            if (name.startsWith('printstudio_') ||
+                name.startsWith('_printstudio_')) {
+
+                document.cookie = name +
+                    '=; Max-Age=0; path=' + COOKIE_PATH;
+
+                document.cookie = name +
+                    '=; Max-Age=0; path=' + COOKIE_PATH +
+                    '; domain=' + location.hostname;
+            }
+        });
+    }
+
+    document.getElementById('acceptAnalytics')
+        .addEventListener('click', function () {
+            saveConsent('accepted');
+            banner.hidden = true;
+            loadAnalytics();
+        });
+
+    document.getElementById('rejectAnalytics')
+        .addEventListener('click', function () {
+            saveConsent('rejected');
+            banner.hidden = true;
+            disableAnalytics();
+        });
+
+    document.getElementById('privacySettings')
+        .addEventListener('click', function () {
+            banner.hidden = false;
+        });
+
+    const consent = getConsent();
+
+    if (consent === 'accepted') {
+        loadAnalytics();
+    } else if (consent === 'rejected') {
+        disableAnalytics();
+    } else {
+        banner.hidden = false;
+    }
+})();
+</script>
+
 </body></html>
+
